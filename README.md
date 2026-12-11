@@ -1,6 +1,6 @@
 # BolehNggak.id
 
-An archived website that told people in Indonesia which activities the 2020 COVID-19 PSBB rules allowed.
+Archived site that told people in Indonesia which daily activities the 2020 COVID-19 PSBB rules allowed.
 
 **Status:** Archived. The `bolehnggak.id` domain has expired, and a static copy of the site still runs at [bolehnggak-id.netlify.app](https://bolehnggak-id.netlify.app). Public repository with one owner.
 

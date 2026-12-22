@@ -13,7 +13,7 @@ Run `scripts/where` first and say which machine this is. Load the `arianjinx-mod
 
 ## Landing
 
-Push straight to `main` once `scripts/verify.sh` is green, with `[skip ci]` in the commit message. `.githooks/pre-push` runs the gate.
+Push straight to `master`, the default branch, once `scripts/verify.sh` is green, with `[skip ci]` in the commit message. `.githooks/pre-push` runs the gate.
 
 ## Deploys
 

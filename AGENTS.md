@@ -1,6 +1,6 @@
 # AGENTS.md
 
-BolehNggak.id is archived. The code is a record of the site as it stood in June 2020, and it no longer builds. See README.md for why.
+Kind: landing page. BolehNggak.id is archived. The code is a record of the site as it stood in June 2020, and it no longer builds. See README.md for why.
 
 ## Commands
 

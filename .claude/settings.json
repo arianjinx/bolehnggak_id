@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ \"$CLAUDE_CODE_REMOTE\" != true ] || bash \"$CLAUDE_PROJECT_DIR/.agents/setup\" >&2"
+            "command": "[ \"$CLAUDE_CODE_REMOTE\" != true ] || { git -C \"$CLAUDE_PROJECT_DIR\" fetch -q --unshallow 2>/dev/null; bash \"$CLAUDE_PROJECT_DIR/.agents/setup\"; s=$?; grep '^export PATH=' \"$HOME/.bashrc\" >>\"${CLAUDE_ENV_FILE:-/dev/null}\"; exit $s; } >&2"
           }
         ]
       }

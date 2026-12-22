@@ -1,5 +1,5 @@
 #!/bin/sh
-agents='claude|anthropic|cursor|copilot|codex|openai|chatgpt|gemini|devin|ampcode|opencode|aider|codeium|windsurf|\[bot\]'
+agents='claude|anthropic|cursor|copilot|codex|openai|chatgpt|gemini|devin|ampcode|opencode|aider|codeium|windsurf|antigravity|\[bot\]'
 if grep -Eiq "^co-authored-by:.*($agents)" "$1"; then
   printf 'commit-msg: remove the Co-authored-by trailer that names an agent. AGENTS.md says never to put an agent in a commit.\n' >&2
   exit 1

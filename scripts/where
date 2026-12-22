@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+os=$(uname -s)
+if [ "$os" = Darwin ]; then
+  machine=mac
+  [ -z "${AMP_ORB_REPO:-}" ] || machine=mac-satellite
+  cpus=$(sysctl -n hw.ncpu)
+  memory="$(($(sysctl -n hw.memsize) / 1048576)) MB"
+else
+  if [ "${CLAUDE_CODE_REMOTE:-}" = true ]; then
+    machine=claude-cloud
+  elif [ "${AMP_ORB:-}" = 1 ]; then
+    machine=amp-orb
+  elif [ -e /etc/NIXOS ]; then
+    machine=laptop
+  elif [ -n "${ANTIGRAVITY_APP_DATA_DIR:-}" ] || [ -d /opt/antigravity ] || [ -d /home/antigravity ]; then
+    machine=antigravity
+  else
+    machine=linux
+  fi
+  cpus=$(nproc)
+  memory="$(awk '/^MemAvailable/ { print int($2 / 1024) }' /proc/meminfo) MB free"
+fi
+
+xcode=no
+if [ "$os" = Darwin ] && xcodebuild -version >/dev/null 2>&1; then xcode=yes; fi
+
+env_state="no .env.example"
+if [ -f .env.example ]; then
+  missing=()
+  while IFS= read -r name; do
+    [ -n "${!name:-}" ] || grep -qsE "^$name=." .env || missing+=("$name")
+  done < <(sed -nE 's/^([A-Za-z_][A-Za-z0-9_]*)=.*/\1/p' .env.example)
+  env_state=ready
+  [ "${#missing[@]}" -eq 0 ] || env_state="missing ${missing[*]}"
+fi
+
+printf 'machine: %s\nsystem: %s %s, %s CPUs, %s\nxcode: %s\nenv: %s\n' \
+  "$machine" "$os" "$(uname -m)" "$cpus" "$memory" "$xcode" "$env_state"

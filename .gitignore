@@ -70,3 +70,5 @@ yarn-error.log
 
 .idea/
 /google-service-credential.json
+
+.dev.vars
